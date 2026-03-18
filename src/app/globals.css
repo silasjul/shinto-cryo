@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-red: var(--red);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-roboto-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --red: #FF0004;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--foreground);
+}
+
+/* SVG filter definition — referenced by .noise-text */
+.noise-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Noise applied via SVG filter: clips naturally to rendered pixels (text glyphs, etc.) */
+.noise-text {
+  filter: url(#noiseFilter);
+}
+
+/* Noise applied as a tiling overlay on a box — clips to the element boundary */
+.noise-box {
+  position: relative;
+  isolation: isolate;
+}
+
+.noise-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* ── Intro animation helpers ── */
+
+.intro-scanline {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(255, 0, 4, 0.03) 2px,
+    rgba(255, 0, 4, 0.03) 4px
+  );
+  mix-blend-mode: overlay;
+}
+
+@keyframes intro-flicker {
+  0%, 100% { opacity: 1; }
+  4% { opacity: 0.9; }
+  6% { opacity: 1; }
+  12% { opacity: 0.85; }
+  14% { opacity: 1; }
+  50% { opacity: 0.95; }
+  52% { opacity: 1; }
+  80% { opacity: 0.92; }
+  82% { opacity: 1; }
+}
+
+.intro-flicker {
+  animation: intro-flicker 0.15s linear infinite;
+}
+
+/* ── Ambient cyberpunk glitch effects ── */
+
+/* Scanbar — positioned fixed so it never affects layout */
+.glitch-scanbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 50;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 4, 0.6) 20%, rgba(0, 240, 255, 0.4) 50%, rgba(255, 0, 4, 0.6) 80%, transparent 100%);
+  animation: scanbar-drift 16s linear infinite;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+@keyframes scanbar-drift {
+  0%   { top: -2px; opacity: 0; }
+  24%  { opacity: 0; }
+  25%  { opacity: 0.6; }
+  28%  { opacity: 0.6; }
+  29%  { opacity: 0; }
+  100% { top: 100%; opacity: 0; }
+}
