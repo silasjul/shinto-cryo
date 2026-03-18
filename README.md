@@ -1,4 +1,4 @@
-# Shinto Cryo — Design Challenge #1
+# Shinto Cryo
 
 A for-fun design challenge where I used AI to generate a fictional brand concept, then brought it to life through UI design and animation.
 
